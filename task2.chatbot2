@@ -1,0 +1,111 @@
+
+import random
+
+def cab_booking_chatbot():
+    print("=" * 45)
+    print("       WELCOME TO CAB BOOKING CHATBOT")
+    print("=" * 45)
+
+    # Predefined routes: source, destination, distance
+    routes = {
+        1: ("Pune Station", "Shivajinagar", 5),
+        2: ("Swargate", "Kothrud", 8),
+        3: ("Hinjawadi", "Wakad", 10)
+    }
+
+    # Cab rates per kilometre
+    cabs = {
+        1: ("Auto", 12),
+        2: ("Sedan", 18),
+        3: ("SUV", 25)
+    }
+
+    while True:
+        print("\n========== MAIN MENU ==========")
+        print("1. Book Ride")
+        print("2. Exit")
+
+        choice = input("Enter your choice: ").strip()
+
+        if choice == "1":
+
+            # Select cab
+            print("\nSelect Cab Type:")
+            print("1. Auto - Rs.12/km")
+            print("2. Sedan - Rs.18/km")
+            print("3. SUV - Rs.25/km")
+
+            cab_choice = input("Enter cab choice: ").strip()
+
+            if cab_choice not in ("1", "2", "3"):
+                print("Invalid cab choice! Please try again.")
+                continue
+
+            cab_name, rate = cabs[int(cab_choice)]
+
+            # Select route
+            print("\nAvailable Routes:")
+            for number, route in routes.items():
+                source, destination, distance = route
+                print(
+                    f"{number}. {source} to {destination} "
+                    f"({distance} km)"
+                )
+
+            route_choice = input("Enter route number: ").strip()
+
+            if route_choice not in ("1", "2", "3"):
+                print("Invalid route choice! Please try again.")
+                continue
+
+            source, destination, distance = routes[int(route_choice)]
+
+            # Calculate fare
+            fare = rate * distance
+
+            print("\n========== RIDE DETAILS ==========")
+            print(f"Cab Type   : {cab_name}")
+            print(f"Source     : {source}")
+            print(f"Destination: {destination}")
+            print(f"Distance   : {distance} km")
+            print(f"Rate       : Rs.{rate}/km")
+            print(f"Total Fare : Rs.{fare}")
+            print("==================================")
+
+            # Confirm or cancel before sharing OTP
+            print("\n1. Confirm & Share OTP")
+            print("2. Cancel Ride")
+
+            confirm = input("Enter your choice: ").strip()
+
+            if confirm == "2":
+                print("\nRide cancelled successfully.")
+                print("No OTP has been shared.")
+                continue
+
+            elif confirm == "1":
+                otp = random.randint(1000, 9999)
+
+                print("\nYour OTP is:", otp)
+                print("OTP shared successfully!")
+                print("Booking Confirmed!")
+                print("IMPORTANT: Ride cancellation is NOT")
+                print("allowed after OTP sharing.")
+                print("Have a safe journey!")
+
+            else:
+                print("Invalid choice! Booking not confirmed.")
+                print("No OTP has been shared.")
+                continue
+
+        elif choice == "2":
+            print("\nThank you for using our Cab Booking Chatbot!")
+            print("Goodbye! Have a nice day.")
+            break
+
+        else:
+            print("Invalid menu choice! Enter 1 or 2.")
+
+
+if __name__ == "__main__":
+    cab_booking_chatbot()
